@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>JARVIS VR Lab 8.0</title>
+    <!-- Подключаем движок и стандартные компоненты -->
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.4.0/dist/aframe-master.min.js"></script>
+    <script src="https://unpkg.com/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@4.2.0/dist/aframe-event-set-component.min.js"></script>
+    <style>body { background: #000; margin: 0; }</style>
+  </head>
+  <body>
+    <a-scene>
+      
+      <!-- КАМЕРА И УПРАВЛЕНИЕ (Стандартное, надежное) -->
+      <a-entity id="rig" movement-controls="fly: true; speed: 0.3" position="0 0 2">
+        <a-entity camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
+          <!-- Встроенные лазерные контроллеры (Они сами делают клики!) -->
+          <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 15"></a-entity>
+          <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 15"></a-entity>
+        </a-entity>
+      </a-entity>
+
+      <a-sky color="#010810"></a-sky>
+      <a-plane position="0 0 -5" rotation="-90 0 0" width="20" height="20" color="#00111a" material="wireframe: true"></a-plane>
+
+      <!-- ОГРОМНАЯ КНОПКА (Прямо перед тобой) -->
+      <a-box position="0 1.5 -3" width="1.5" height="0.6" depth="0.1" color="#003366" class="clickable"
+             event-set__mouseenter="color: #00FFFF"
+             event-set__mouseleave="color: #003366"
+             event-set__click="color: #00FF00; scale: 1.2 1.2 1.2">
+        <a-text value="ACTIVATE" color="#FFFFFF" align="center" position="0 0 0.06" width="4" scale="0.6 0.6 0.6"></a-text>
+      </a-box>
+
+      <!-- ПАНЕЛЬ СЛЕВА -->
+      <a-box position="-2 1.5 -3" width="1" height="0.8" depth="0.1" color="#003366" class="clickable"
+             event-set__mouseenter="color: #00FFFF"
+             event-set__mouseleave="color: #003366"
+             event-set__click="color: #FF0000">
+        <a-text value="SHIELD" color="#FFFFFF" align="center" position="0 0 0.06" width="3" scale="0.5 0.5 0.5"></a-text>
+      </a-box>
+
+      <!-- ПАНЕЛЬ СПРАВА -->
+      <a-box position="2 1.5 -3" width="1" height="0.8" depth="0.1" color="#003366" class="clickable"
+             event-set__mouseenter="color: #00FFFF"
+             event-set__mouseleave="color: #003366"
+             event-set__click="color: #00FF00">
+        <a-text value="WEAPONS" color="#FFFFFF" align="center" position="0 0 0.06" width="3" scale="0.5 0.5 0.5"></a-text>
+      </a-box>
+
+      <!-- ГОЛОГРАММА МАРК-2 (Упрощенная и красивая) -->
+      <a-entity position="0 1.5 -5">
+        <!-- Торс -->
+        <a-box width="0.6" height="0.8" depth="0.4" color="#0088FF" opacity="0.3" material="wireframe: true"></a-box>
+        <!-- Сердце (Арк-реактор) -->
+        <a-sphere radius="0.15" position="0 0.1 0.2" color="#FFFFFF" animation="property: scale; to: 1.5 1.5 1.5; dir: alternate; loop: true; dur: 500"></a-sphere>
+        <!-- Голова -->
+        <a-box width="0.3" height="0.3" depth="0.3" position="0 0.6 0" color="#00FFFF" material="wireframe: true"></a-box>
+        <!-- Руки -->
+        <a-cylinder radius="0.08" height="0.6" position="-0.5 0 0" color="#0088FF" material="wireframe: true"></a-cylinder>
+        <a-cylinder radius="0.08" height="0.6" position="0.5 0 0" color="#0088FF" material="wireframe: true"></a-cylinder>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
