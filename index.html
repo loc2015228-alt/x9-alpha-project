@@ -2,8 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>JARVIS VR Lab 8.0</title>
-    <!-- Подключаем движок и стандартные компоненты -->
+    <title>JARVIS VR Lab 9.0</title>
     <script src="https://cdn.jsdelivr.net/npm/aframe@1.4.0/dist/aframe-master.min.js"></script>
     <script src="https://unpkg.com/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
     <script src="https://unpkg.com/aframe-event-set-component@4.2.0/dist/aframe-event-set-component.min.js"></script>
@@ -12,54 +11,52 @@
   <body>
     <a-scene>
       
-      <!-- КАМЕРА И УПРАВЛЕНИЕ (Стандартное, надежное) -->
-      <a-entity id="rig" movement-controls="fly: true; speed: 0.3" position="0 0 2">
-        <a-entity camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
-          <!-- Встроенные лазерные контроллеры (Они сами делают клики!) -->
+      <!-- КАМЕРА -->
+      <a-entity id="rig" movement-controls="fly: true; speed: 0.3" position="0 1.6 4">
+        <a-entity camera look-controls="pointerLockEnabled: true">
           <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 15"></a-entity>
           <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 15"></a-entity>
         </a-entity>
       </a-entity>
 
+      <!-- КОСМОС -->
       <a-sky color="#010810"></a-sky>
-      <a-plane position="0 0 -5" rotation="-90 0 0" width="20" height="20" color="#00111a" material="wireframe: true"></a-plane>
+      <a-plane position="0 0 -5" rotation="-90 0 0" width="25" height="25" color="#00111a" material="wireframe: true"></a-plane>
+      <a-ring position="0 0.1 -5" radius-inner="6" radius-outer="6.1" color="#00FFFF" rotation="-90 0 0"></a-ring>
 
-      <!-- ОГРОМНАЯ КНОПКА (Прямо перед тобой) -->
-      <a-box position="0 1.5 -3" width="1.5" height="0.6" depth="0.1" color="#003366" class="clickable"
-             event-set__mouseenter="color: #00FFFF"
-             event-set__mouseleave="color: #003366"
-             event-set__click="color: #00FF00; scale: 1.2 1.2 1.2">
-        <a-text value="ACTIVATE" color="#FFFFFF" align="center" position="0 0 0.06" width="4" scale="0.6 0.6 0.6"></a-text>
-      </a-box>
-
-      <!-- ПАНЕЛЬ СЛЕВА -->
-      <a-box position="-2 1.5 -3" width="1" height="0.8" depth="0.1" color="#003366" class="clickable"
-             event-set__mouseenter="color: #00FFFF"
-             event-set__mouseleave="color: #003366"
-             event-set__click="color: #FF0000">
-        <a-text value="SHIELD" color="#FFFFFF" align="center" position="0 0 0.06" width="3" scale="0.5 0.5 0.5"></a-text>
-      </a-box>
-
-      <!-- ПАНЕЛЬ СПРАВА -->
-      <a-box position="2 1.5 -3" width="1" height="0.8" depth="0.1" color="#003366" class="clickable"
-             event-set__mouseenter="color: #00FFFF"
-             event-set__mouseleave="color: #003366"
-             event-set__click="color: #00FF00">
-        <a-text value="WEAPONS" color="#FFFFFF" align="center" position="0 0 0.06" width="3" scale="0.5 0.5 0.5"></a-text>
-      </a-box>
-
-      <!-- ГОЛОГРАММА МАРК-2 (Упрощенная и красивая) -->
-      <a-entity position="0 1.5 -5">
-        <!-- Торс -->
-        <a-box width="0.6" height="0.8" depth="0.4" color="#0088FF" opacity="0.3" material="wireframe: true"></a-box>
-        <!-- Сердце (Арк-реактор) -->
-        <a-sphere radius="0.15" position="0 0.1 0.2" color="#FFFFFF" animation="property: scale; to: 1.5 1.5 1.5; dir: alternate; loop: true; dur: 500"></a-sphere>
-        <!-- Голова -->
-        <a-box width="0.3" height="0.3" depth="0.3" position="0 0.6 0" color="#00FFFF" material="wireframe: true"></a-box>
-        <!-- Руки -->
-        <a-cylinder radius="0.08" height="0.6" position="-0.5 0 0" color="#0088FF" material="wireframe: true"></a-cylinder>
-        <a-cylinder radius="0.08" height="0.6" position="0.5 0 0" color="#0088FF" material="wireframe: true"></a-cylinder>
+      <!-- ГОЛОГРАММА МАРК-2 (Кликни по ней) -->
+      <a-entity position="0 2 -6" class="clickable"
+                event-set__click="color: #FF0000"
+                event-set__mouseenter="color: #00FFFF">
+        <a-box width="1" height="1.2" depth="0.6" color="#0088FF" material="wireframe: true" opacity="0.5"></a-box>
+        <a-sphere radius="0.2" position="0 0.3 0.4" color="#FFFFFF" animation="property: scale; to: 1.5 1.5 1.5; dir: alternate; loop: true; dur: 500"></a-sphere>
+        <a-box width="0.4" height="0.4" depth="0.4" position="0 0.9 0" color="#00FFFF" material="wireframe: true"></a-box>
+        <a-cylinder radius="0.1" height="0.8" position="-0.7 0 0" color="#0088FF" material="wireframe: true"></a-cylinder>
+        <a-cylinder radius="0.1" height="0.8" position="0.7 0 0" color="#0088FF" material="wireframe: true"></a-cylinder>
       </a-entity>
+
+      <!-- ЛЕТАЮЩИЙ ДРОН -->
+      <a-entity position="0 5 -5" animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+        <a-entity position="4 0 0" animation="property: position; dir: alternate; to: 4 1 0; loop: true; dur: 2000">
+          <a-box width="0.3" height="0.1" depth="0.5" color="#FF0000" material="wireframe: true"></a-box>
+          <a-sphere radius="0.05" position="0 0 0.3" color="#FFFF00"></a-sphere>
+        </a-entity>
+      </a-entity>
+
+      <!-- ПАНЕЛИ УПРАВЛЕНИЯ -->
+      <a-box position="-3 1.5 -4" rotation="0 30 0" width="1.5" height="1" depth="0.1" color="#003366" class="clickable"
+             event-set__mouseenter="color: #0055AA"
+             event-set__click="color: #00FF00">
+        <a-text value="WEAPONS" color="#00FFFF" align="center" position="0 0.2 0.06" width="4"></a-text>
+        <a-text value="SYSTEMS ONLINE" color="#FFFFFF" align="center" position="0 -0.2 0.06" width="3" scale="0.8 0.8 0.8"></a-text>
+      </a-box>
+
+      <a-box position="3 1.5 -4" rotation="0 -30 0" width="1.5" height="1" depth="0.1" color="#003366" class="clickable"
+             event-set__mouseenter="color: #0055AA"
+             event-set__click="color: #FF0000">
+        <a-text value="SHIELD" color="#00FFFF" align="center" position="0 0.2 0.06" width="4"></a-text>
+        <a-text value="MAX POWER" color="#FFFFFF" align="center" position="0 -0.2 0.06" width="3" scale="0.8 0.8 0.8"></a-text>
+      </a-box>
 
     </a-scene>
   </body>
